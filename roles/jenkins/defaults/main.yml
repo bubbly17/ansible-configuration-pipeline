@@ -1,0 +1,10 @@
+
+---
+# Jenkins configuration defaults
+
+jenkins_package_state: present
+jenkins_service_name: jenkins
+jenkins_service_state: started
+
+java_package: openjdk-21-jdk
+git_package: git

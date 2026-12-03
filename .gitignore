@@ -1,0 +1,9 @@
+# Ansible temporary files
+*.retry
+
+# Session Manager Plugin installer
+session-manager-plugin.deb
+
+# Python cache
+__pycache__/
+*.pyc
