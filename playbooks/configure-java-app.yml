@@ -1,0 +1,8 @@
+
+---
+- name: Configure Java Application Server
+  hosts: java_app
+  become: true
+
+  roles:
+    - docker

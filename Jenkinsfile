@@ -23,12 +23,19 @@ pipeline {
             }
         }
 
-        stage('Validate Ansible Playbook') {
+        stage('Validate Ansible Playbooks') {
             steps {
                 sh '''
+                    echo "Validating Jenkins playbook..."
                     ansible-playbook \
                     -i inventory/hosts.ini \
                     playbooks/configure-jenkins.yml \
+                    --syntax-check
+
+                    echo "Validating Java application playbook..."
+                    ansible-playbook \
+                    -i inventory/hosts.ini \
+                    playbooks/configure-java-app.yml \
                     --syntax-check
                 '''
             }
@@ -43,5 +50,16 @@ pipeline {
                 '''
             }
         }
+
+        stage('Configure Java Application Server') {
+            steps {
+                sh '''
+                    ansible-playbook \
+                    -i inventory/hosts.ini \
+                    playbooks/configure-java-app.yml
+                '''
+            }
+        }
     }
 }
+
