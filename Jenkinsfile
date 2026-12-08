@@ -41,6 +41,18 @@ pipeline {
             }
         }
 
+        stage('Check Server Connectivity') {
+            steps {
+                sh '''
+                    echo "Checking connectivity to all managed servers..."
+
+                    ansible all \
+                    -i inventory/hosts.ini \
+                    -m ansible.builtin.ping
+                '''
+            }
+        }
+
         stage('Configure Jenkins Server') {
             steps {
                 sh '''
